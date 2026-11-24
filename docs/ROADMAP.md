@@ -52,12 +52,52 @@ scorciatoie dall'icona, «Bevuto ✓» dalla notifica.
 - [x] 🟡 **Più Glu tra cui scegliere** (fatto in 2.2.0: 5 varianti che si sbloccano con i livelli): altri personaggi oltre a Glu, da scegliere in Profilo › Aspetto.
 - [ ] 🔴 **Glu 3D**: Glu 3D animato come nei video della proposta: saluta, salta quando bevi, si sposta tra le schermate e va a mettersi in basso sopra la barra, cammina, dà un consiglio quando lo tocchi; sostituisce il Glu 2D della Home e i Glu piccoli di Storico, Classifica e Profilo.
 
-## Verso il Play Store (2.1)
+## Verso il Play Store
 
+Controllo fatto il 24/11/2026 con la skill `app-store-compliance` (2.5.1). Già a posto: target API 36, `assetlinks.json`,
+cancellazione del profilo nell'app, età minima 14, segnalazioni, niente pubblicità/pagamenti/tracciamento.
+Fatto (solo app di prova, commit d18b6c2): pagine pubbliche `privacy.html`, `termini.html`, `cancella-account.html`;
+blocco dalla classifica (migrazione 0030); condizioni d'uso all'iscrizione.
+
+### Fase 1 · App pronta (1–2 giorni)
+- [ ] **Tu**: email pubblica di contatto (e nome da mettere nella privacy come titolare).
+- [ ] Blocco e condizioni d'uso accesi nell'app vera (`PLAY_RULES` in `src/legal/playFlag.ts`), con voce nelle novità.
+- [ ] Testi della scheda in italiano: nome, descrizione breve (≤ 80 caratteri) e lunga.
+- [ ] Immagini: almeno 4 screenshot del telefono (app in uso, dati finti), grafica 1024×500, icona 512.
+- [ ] Risposte pronte per «Sicurezza dei dati», classificazione dei contenuti (IARC), pubblico 14+,
+      dichiarazione «app per la salute» (benessere, non medica).
+
+### Fase 2 · Account sviluppatore (tu, 1–3 giorni)
+- [ ] Account personale Play Console (25 $ una tantum, verifica documento e telefono).
+- [ ] Verifica sviluppatore Android: registrare `io.github.roberto2ciancio.bere`.
+- [ ] Dichiarazione «trader» per l'UE (se trader, indirizzo e telefono diventano pubblici).
+
+### Fase 3 · App nella Console (1 giorno)
+- [ ] Nuova app: Bere, italiano, gratuita, categoria **Salute e fitness** (non «Social»: richiederebbe gli
+      standard sulla sicurezza dei minori).
+- [ ] Contenuti dell'app: URL privacy, nessuna pubblicità, account di prova per la revisione, moduli della Fase 1.
+- [ ] Scheda dello store con testi e immagini.
+
+### Fase 4 · Test chiuso (almeno 14 giorni)
+- [ ] Nuovo AAB dall'azione «APK Android» (versionCode 4) caricato nel canale «Test chiuso».
+- [ ] Impronta SHA-256 della chiave di firma di Google (Play App Signing) aggiunta ad `assetlinks.json`,
+      altrimenti l'app mostra la barra dell'indirizzo.
+- [ ] Almeno 12 tester (meglio 15–20) iscritti per 14 giorni di fila. Cercarli già durante le fasi 1–3.
+- [ ] Raccogliere i commenti e correggere.
+
+### Fase 5 · Accesso alla produzione (1–7 giorni)
+- [ ] Questionario di Google: come sono stati trovati i tester, cosa hanno segnalato, cosa è cambiato.
+- [ ] Revisione di Google.
+
+### Fase 6 · Uscita
+- [ ] Produzione graduale (20%, poi 100%), controllo di arresti anomali e recensioni.
+- [ ] Aggiornamenti: il sito basta; nuovo AAB solo se cambia la configurazione dell'APK.
+
+Tempi: circa 3–4 settimane, quasi tutte per il test chiuso.
+
+### Facoltativo
 - [ ] 📦 🗄️ **Dominio proprio**: `assetlinks.json` sul nuovo dominio, Redirect URL in Supabase, `host` e `startUrl`
       in `android/twa-manifest.json`. Gli utenti dovranno rifare l'accesso e riattivare le notifiche.
-- [ ] Scheda dello store (screenshot, descrizione, icona) e modulo «Sicurezza dei dati».
-- [ ] Test chiuso con almeno 12 tester per 14 giorni (obbligatorio per gli account sviluppatore nuovi).
 - [ ] 🟢 App anche in **inglese**.
 
 ## Più avanti, solo con app nativa (Capacitor) 🔴 📦
@@ -72,7 +112,7 @@ Richiede di passare da TWA a Capacitor e rifare le notifiche con Firebase Cloud 
 ## Da dove partire
 
 1. 🟢 App in inglese, poi 🔴 Glu 3D al posto di quello 2D.
-2. Per il Play Store servono scheda, tester e dominio: decisioni tue.
+2. Play Store: seguire le fasi di «Verso il Play Store» (in attesa del via dell'utente; prima l'email di contatto).
 
 ## Come si pubblica una versione
 
