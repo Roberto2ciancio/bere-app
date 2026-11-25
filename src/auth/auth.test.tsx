@@ -71,6 +71,7 @@ describe('registrazione', () => {
     await fill(/email/i, 'a@b.it')
     await fill(/password/i, 'password1')
     birth()
+    await userEvent.click(screen.getByRole('checkbox', { name: /accetto/i }))
     await userEvent.click(screen.getByRole('button', { name: 'Registrati' }))
     expect(await screen.findByText('Inserisci il tuo nome')).toBeInTheDocument()
     expect(fake.client.auth.signUp).not.toHaveBeenCalled()
@@ -82,6 +83,7 @@ describe('registrazione', () => {
     await fill(/nome/i, 'Anna')
     await fill(/email/i, 'a@b.it')
     await fill(/password/i, 'corta')
+    await userEvent.click(screen.getByRole('checkbox', { name: /accetto/i }))
     await userEvent.click(screen.getByRole('button', { name: 'Registrati' }))
     expect(await screen.findByText('La password deve avere almeno 8 caratteri')).toBeInTheDocument()
     expect(fake.client.auth.signUp).not.toHaveBeenCalled()
@@ -94,6 +96,7 @@ describe('registrazione', () => {
     await fill(/email/i, 'a@b.it')
     await fill(/password/i, 'password1')
     birth()
+    await userEvent.click(screen.getByRole('checkbox', { name: /accetto/i }))
     await userEvent.click(screen.getByRole('button', { name: 'Registrati' }))
     expect(await screen.findByText(/controlla la tua email/i)).toBeInTheDocument()
     const arg = fake.client.auth.signUp.mock.calls[0][0] as { options: { data: { display_name: string; tz: string } } }
@@ -115,6 +118,7 @@ describe('età minima', () => {
     await fill(/email/i, 'a@b.it')
     await fill(/password/i, 'password1')
     if (date) birth(date)
+    await userEvent.click(screen.getByRole('checkbox', { name: /accetto/i }))
     await userEvent.click(screen.getByRole('button', { name: 'Registrati' }))
   }
 
@@ -148,6 +152,7 @@ describe('errori di registrazione', () => {
     await fill(/email/i, email)
     await fill(/password/i, 'password1')
     birth()
+    await userEvent.click(screen.getByRole('checkbox', { name: /accetto/i }))
     await userEvent.click(screen.getByRole('button', { name: 'Registrati' }))
   }
 
@@ -265,6 +270,7 @@ describe('verifica email con codice', () => {
     await fill(/email/i, 'a@b.it')
     await fill(/password/i, 'password1')
     birth()
+    await userEvent.click(screen.getByRole('checkbox', { name: /accetto/i }))
     await userEvent.click(screen.getByRole('button', { name: 'Registrati' }))
     await screen.findByRole('heading', { name: 'Inserisci il codice' })
   }

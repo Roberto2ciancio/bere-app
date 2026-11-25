@@ -15,7 +15,7 @@ export interface GuideSource extends GuideEntry {
   legacy?: { answer: string[]; route?: string }
   /**
    * `variants`: la voce c'è solo dove le varianti di Glu sono accese (GLU_VARIANTS, accese per tutti dalla 2.2.0).
-   * `play`: solo dove ci sono blocco e condizioni d'uso (PLAY_RULES, per ora solo l'app di prova).
+   * `play`: solo dove ci sono blocco e condizioni d'uso (PLAY_RULES).
    */
   onlyWhen?: 'variants' | 'play'
 }

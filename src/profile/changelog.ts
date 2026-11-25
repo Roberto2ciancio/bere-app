@@ -12,6 +12,17 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '2.3.0',
+    date: '2026-11-25',
+    title: 'Bloccare qualcuno e condizioni d’uso',
+    notes: [
+      'In Classifica, con ⋯ accanto a una persona puoi bloccarla: non siete più amici, non la vedi più (neanche nei gruppi) e tra voi non passano sproni, reazioni, avvisi né sfide. Non glielo diciamo.',
+      'Le persone bloccate sono in Profilo › Account e privacy › Privacy, da dove puoi sbloccarle.',
+      'Da ⋯ puoi anche segnalare una persona, con il suo nome già scritto.',
+      'Privacy, condizioni d’uso e istruzioni per cancellare il profilo sono ora anche pagine pubbliche, raggiungibili dall’accesso e dalla Privacy.',
+    ],
+  },
+  {
     version: '2.2.0',
     date: '2026-11-14',
     title: 'Scegli il tuo Glu',
