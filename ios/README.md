@@ -3,7 +3,7 @@
 Su iPhone l'equivalente dell'APK è il file `.ipa`. Questo progetto apre l'app di prova in una WebView nativa e si
 compila senza Mac con [xtool](https://github.com/xtool-org/xtool) 1.24.0 dentro Ubuntu (WSL).
 
-**Stato:** il codice non è ancora stato compilato con l'SDK di Apple: serve `Xcode.xip`, che si scarica solo con un Apple ID.
+**Stato (30/11/2026):** compila con l'SDK di Xcode 27.2 e produce `Bere.ipa` non firmato; non ancora provato su un iPhone.
 
 ## Limiti
 - **Niente promemoria push**: una WebView non ha il Web Push. Il Web Push resta nella PWA aggiunta alla Home da Safari.
@@ -19,9 +19,10 @@ xtool 1.24.0 e Swift 6.4.3 stanno in `~/.local/opt` di Ubuntu. In ogni terminale
 export PATH="$HOME/.local/opt/swift-6.4.3/usr/bin:$HOME/.local/bin:$PATH"
 ```
 
-1. Scaricare **Xcode 27.1** (`.xip`) da <https://developer.apple.com/download/all/?q=Xcode>.
-2. `xtool setup`: chiede l'accesso Apple e il percorso del file, ad esempio `/mnt/c/Users/<utente>/Downloads/Xcode_27.1.xip`.
-3. Per installare sull'iPhone: `sudo apt install usbmuxd` e collegamento USB con `usbipd`.
+1. Scaricare **Xcode 27.2** (`.xip`) da <https://developer.apple.com/download/all/?q=Xcode>.
+2. `xtool setup`: chiede l'accesso Apple e il percorso del file, ad esempio `/mnt/c/Users/<utente>/Downloads/Xcode_27.2.xip`.
+3. Serve anche `zip` per creare l'`.ipa`.
+4. Per installare sull'iPhone: `sudo apt install usbmuxd` e collegamento USB con `usbipd`.
 
 ## Compilare
 Meglio da una copia dentro Ubuntu: su `/mnt/c` è lento.
