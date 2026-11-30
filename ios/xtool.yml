@@ -3,3 +3,5 @@ bundleID: io.github.roberto2ciancio.bere.dev
 product: Bere
 infoPath: Info.plist
 iconPath: Resources/AppIcon.png
+resources:
+  - web

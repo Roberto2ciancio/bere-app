@@ -1,5 +1,6 @@
 import { readCache, removeCache, writeCache } from '../lib/cache'
 import { supabase } from '../lib/supabase'
+import { clearNativePlan, dataChanged, isNativeApp, nativePermission, requestNative, testNative } from '../native/bridge'
 
 const PUSH_OFF = 'bere.pushOff'
 const PUSH_ACTIVATED_AT = 'bere.pushActivatedAt'
@@ -34,6 +35,8 @@ function browserEnvironment(): PushEnvironment {
 }
 
 export function pushSupportState(): PushState {
+  // L'app per iPhone programma i promemoria da sé: niente Web Push.
+  if (isNativeApp()) return nativePermission()
   return detectPushState(browserEnvironment())
 }
 
@@ -66,11 +69,20 @@ async function currentSubscription(): Promise<PushSubscription | null> {
 }
 
 export async function hasDeviceSubscription(): Promise<boolean> {
+  if (isNativeApp()) return nativePermission() === 'granted' && !isPushOff()
   return (await currentSubscription()) !== null
 }
 
 /** Va chiamata da un tocco: iOS rifiuta la richiesta di permesso in ogni altro momento. */
 export async function subscribePush(): Promise<void> {
+  if (isNativeApp()) {
+    await requestNative()
+    if (nativePermission() !== 'granted') throw new Error('permesso negato')
+    removeCache(PUSH_OFF)
+    writeCache(PUSH_ACTIVATED_AT, Date.now())
+    dataChanged()
+    return
+  }
   const permission = await Notification.requestPermission()
   if (permission !== 'granted') throw new Error('permesso negato')
   const registration = await navigator.serviceWorker.ready
@@ -97,12 +109,18 @@ export async function turnPushOff(): Promise<void> {
 
 /** All'apertura dell'app riallinea il server: un'iscrizione può cambiare o passare a un altro utente. */
 export async function syncPushSubscription(): Promise<void> {
-  if (pushSupportState() !== 'granted' || isPushOff()) return
+  if (isNativeApp() || pushSupportState() !== 'granted' || isPushOff()) return
   const registration = await navigator.serviceWorker.ready
   await register((await registration.pushManager.getSubscription()) ?? (await newSubscription(registration)))
 }
 
 export async function sendTestPush(): Promise<'sent' | 'no-device' | 'failed'> {
+  if (isNativeApp()) {
+    return testNative().then(
+      () => 'sent' as const,
+      () => 'failed' as const,
+    )
+  }
   const { data, error } = await supabase.functions.invoke('test-push')
   const status = (data as { status?: string } | null)?.status
   if (status === 'no-device') return 'no-device'
@@ -111,6 +129,7 @@ export async function sendTestPush(): Promise<'sent' | 'no-device' | 'failed'> {
 
 /** All'uscita il telefono smette di ricevere i promemoria di questo profilo. */
 export async function unregisterPush(): Promise<void> {
+  if (isNativeApp()) return clearNativePlan()
   const subscription = await currentSubscription()
   if (!subscription) return
   await supabase.from('push_subscriptions').delete().eq('endpoint', subscription.endpoint)

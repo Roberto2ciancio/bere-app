@@ -1,4 +1,6 @@
 .build/
 .bsp/
 xtool/
+# copia di dist/dev
+web/
 *.ipa

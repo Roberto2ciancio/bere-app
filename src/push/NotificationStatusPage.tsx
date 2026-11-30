@@ -5,6 +5,8 @@ import { useProfile } from '../auth/ProfileProvider'
 import { formatTime } from '../domain/format'
 import { localParts } from '../domain/time'
 import { supabase } from '../lib/supabase'
+import { HeadphonesToggle } from '../native/HeadphonesToggle'
+import { isNativeApp } from '../native/bridge'
 import { InstallGuide } from './InstallGuide'
 import { hasDeviceSubscription, isPushOff, pushActivatedAt, pushSupportState, sendTestPush, subscribePush, turnPushOff, type PushState } from './subscribe'
 
@@ -123,7 +125,8 @@ export function NotificationStatusPage() {
   }
 
   // Il telefono può credersi iscritto dopo che il servizio push ha scartato l'iscrizione.
-  const discarded = log[0]?.status === 'no-device' && !reactivated && Date.parse(log[0].scheduled_at) > pushActivatedAt()
+  const native = isNativeApp()
+  const discarded = !native && log[0]?.status === 'no-device' && !reactivated && Date.parse(log[0].scheduled_at) > pushActivatedAt()
   const unregistered = registered === false || (registered === true && discarded)
   const ready = state === 'granted' && registered === true && !discarded && !off
   const canEnable = state === 'prompt' || (state === 'granted' && (unregistered || off))
@@ -142,7 +145,7 @@ export function NotificationStatusPage() {
           <p>Riattivale da Impostazioni, Notifiche, Bere. Poi riapri l'app.</p>
         </section>
       )}
-      {serviceStopped && <p className="error">Il servizio di invio è fermo: per ora i promemoria non partono.</p>}
+      {serviceStopped && !native && <p className="error">Il servizio di invio è fermo: per ora i promemoria non partono.</p>}
       {state === 'granted' && off && <p>Le notifiche sono disattivate su questo telefono. I tuoi programmi restano salvati.</p>}
       {state === 'granted' && unregistered && !off && <p className="error">Questo telefono non è registrato: non riceverà i promemoria.</p>}
       {ready && <p>Le notifiche sono attive su questo telefono.</p>}
@@ -154,9 +157,12 @@ export function NotificationStatusPage() {
       {error && <p role="alert" className="error">{error}</p>}
       {message && <p role="status" className="hint">{message}</p>}
 
+      <HeadphonesToggle />
+
       <p className="hint">Full Immersion e Risparmio energetico possono ritardare o nascondere gli avvisi anche quando l'invio è riuscito.</p>
 
-      <section className="section">
+      {/* Il registro è del server: l'app per iPhone programma i promemoria da sé. */}
+      {!native && <section className="section">
         <h2>Ultimi invii</h2>
         {log.length === 0 && <p className="hint">Nessun invio ancora. Compariranno qui con il loro eventuale ritardo.</p>}
         <ul className="list">
@@ -174,7 +180,7 @@ export function NotificationStatusPage() {
             )
           })}
         </ul>
-      </section>
+      </section>}
     </main>
   )
 }

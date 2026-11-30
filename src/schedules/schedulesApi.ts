@@ -1,3 +1,4 @@
+import { dataChanged } from '../native/bridge'
 import { supabase } from '../lib/supabase'
 
 export interface Schedule {
@@ -78,10 +79,12 @@ export async function saveSchedule(userId: string, draft: ScheduleDraft): Promis
     const { error } = await supabase.from('schedule_times').insert(added.map((minutes) => ({ schedule_id: id, minutes })))
     if (error) throw new Error(error.message)
   }
+  dataChanged()
   return id
 }
 
 export async function deleteSchedule(id: string): Promise<void> {
   const { error } = await supabase.from('schedules').delete().eq('id', id)
   if (error) throw new Error(error.message)
+  dataChanged()
 }

@@ -12,6 +12,7 @@ import { backgroundUrl } from '../profile/imageUpload'
 import { HomeIcon, ProfileIcon, StatsIcon, TrophyIcon } from './icons'
 import { PageTransition } from './motion/PageTransition'
 import { WhatsNew } from '../profile/WhatsNewDialog'
+import { useNativeSync } from '../native/useNativeSync'
 import { syncPushSubscription } from '../push/subscribe'
 
 export function TabsLayout() {
@@ -20,6 +21,7 @@ export function TabsLayout() {
   const outlet = useOutlet()
   // Glu 3D o 2D: finché non si sa, si aspetta (al massimo pochi secondi) per non cambiare Glu sotto gli occhi.
   const userId = useOptionalAuth()?.user?.id ?? null
+  useNativeSync(userId, profile)
   const gluChoice = useGlu3dChoice(userId)
   // Spegnere «Glu in 3D» vale subito; riaccenderlo riporta il 3D solo se la visita era partita in 3D.
   const glu3dOn = useGlu3dOn(userId)

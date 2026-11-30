@@ -17,7 +17,7 @@ export default defineConfig(({ mode }) => {
     define: { __APP_VERSION__: JSON.stringify(version) },
     build: dev ? { outDir: 'dist/dev' } : {},
     resolve: dev
-      ? { alias: [{ find: /^.*\/lib\/supabase$/, replacement: fileURLToPath(new URL('./src/dev/devBackend.ts', import.meta.url)) }] }
+      ? { alias: [{ find: /^(.*\/lib|\.)\/supabase$/, replacement: fileURLToPath(new URL('./src/dev/devBackend.ts', import.meta.url)) }] }
       : {},
     plugins: [
       react(),

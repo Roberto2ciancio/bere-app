@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { readCache, writeCache } from '../lib/cache'
+import { dataChanged } from '../native/bridge'
 import { supabase } from '../lib/supabase'
 import { addDays } from '../domain/time'
 import { currentPause, pauseRange, type PausePeriod } from './pauses'
@@ -43,6 +44,7 @@ export function usePauses(userId: string | null, today: string) {
       const { error } = await supabase.from('pause_periods').insert({ user_id: userId, ...period })
       if (error) return false
       store([...periods, period])
+      dataChanged()
       return true
     },
     [userId, today, periods, store],
@@ -59,6 +61,7 @@ export function usePauses(userId: string | null, today: string) {
       : await query.update({ end_date: addDays(today, -1) }).eq('id', running.id)
     if (error) return false
     store(startedToday ? periods.filter((p) => p.id !== running.id) : periods.map((p) => (p.id === running.id ? { ...p, end_date: addDays(today, -1) } : p)))
+    dataChanged()
     return true
   }, [userId, today, periods, store])
 

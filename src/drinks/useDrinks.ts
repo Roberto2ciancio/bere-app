@@ -2,7 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { effectiveMl } from '../domain/hydration'
 import { readCache, writeCache } from '../lib/cache'
 import { supabase } from '../lib/supabase'
-import { enqueueDrink, flushQueue, pendingDrinks, removeQueued, type QueuedDrink } from './drinkQueue'
+import { dataChanged } from '../native/bridge'
+import { DRINKS_EVENT, enqueueDrink, flushQueue, pendingDrinks, removeQueued, type QueuedDrink } from './drinkQueue'
 
 const DOUBLE_TAP_MS = 400
 const RETRY_MS = 30_000
@@ -20,7 +21,7 @@ export interface DrinkInput {
   hydrationPct: number
 }
 
-async function sendDrink(drink: QueuedDrink) {
+export async function sendDrink(drink: QueuedDrink) {
   const { error } = await supabase.from('drinks').upsert(drink, { onConflict: 'user_id,client_id', ignoreDuplicates: true })
   if (error) throw new Error(error.message)
 }
@@ -57,9 +58,11 @@ export function useDrinks(userId: string | null, date: string, tz: string, drink
     void sync()
     const onWake = () => void sync()
     window.addEventListener('online', onWake)
+    window.addEventListener(DRINKS_EVENT, onWake)
     document.addEventListener('visibilitychange', onWake)
     return () => {
       window.removeEventListener('online', onWake)
+      window.removeEventListener(DRINKS_EVENT, onWake)
       document.removeEventListener('visibilitychange', onWake)
     }
   }, [refreshQueue, sync, cacheKey, date])
@@ -85,6 +88,7 @@ export function useDrinks(userId: string | null, date: string, tz: string, drink
     enqueueDrink({ userId, amountMl: input?.amountMl ?? drinkMl, drinkType: input?.drinkType, hydrationPct: input?.hydrationPct, tz })
     refreshQueue()
     void sync()
+    dataChanged()
     return true
   }, [userId, drinkMl, tz, refreshQueue, sync])
 
@@ -93,10 +97,12 @@ export function useDrinks(userId: string | null, date: string, tz: string, drink
     const last = [...entries].sort((a, b) => a.drunk_at.localeCompare(b.drunk_at)).at(-1)!
     if (removeQueued(last.client_id)) {
       refreshQueue()
+      dataChanged()
       return
     }
     setSynced((rows) => rows.filter((d) => d.client_id !== last.client_id))
     await supabase.from('drinks').delete().eq('user_id', userId).eq('client_id', last.client_id)
+    dataChanged()
   }, [userId, entries, refreshQueue])
 
   // Ultima bevuta di oggi (anche in coda): serve alla sete di Glu.

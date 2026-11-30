@@ -17,10 +17,13 @@ export const pendingDrinks = queue.pending
 export const removeQueued = queue.remove
 export const flushQueue = queue.flush
 
-export function enqueueDrink(input: { userId: string; amountMl: number; tz: string; now?: Date; drinkType?: string; hydrationPct?: number }): QueuedDrink {
+/** Bevute arrivate da fuori (notifiche dell'app per iPhone): la Home le rilegge. */
+export const DRINKS_EVENT = 'bere:drinks'
+
+export function enqueueDrink(input: { userId: string; amountMl: number; tz: string; now?: Date; drinkType?: string; hydrationPct?: number; clientId?: string }): QueuedDrink {
   const now = input.now ?? new Date()
   const drink: QueuedDrink = {
-    client_id: crypto.randomUUID(),
+    client_id: input.clientId ?? crypto.randomUUID(),
     user_id: input.userId,
     amount_ml: input.amountMl,
     drunk_at: now.toISOString(),

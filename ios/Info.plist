@@ -6,9 +6,9 @@
     <string>Bere prova</string>
     <key>CFBundleDevelopmentRegion</key>
     <string>it</string>
-    <!-- Pagina da aprire: per ora l'app di prova. -->
+    <!-- Pagina da aprire: per ora l'app di prova inclusa nell'IPA (cartella web). -->
     <key>BereURL</key>
-    <string>https://roberto2ciancio.github.io/bere-app/dev/</string>
+    <string>bere-local://localhost/bere-app/dev/</string>
     <!-- Senza questi domini WKWebView non accende il service worker (uso senza rete). -->
     <key>WKAppBoundDomains</key>
     <array>
@@ -16,6 +16,20 @@
     </array>
     <key>NSLocationWhenInUseUsageDescription</key>
     <string>Serve per il meteo: nei giorni caldi Bere alza l'obiettivo.</string>
+    <key>NSMotionUsageDescription</key>
+    <string>Serve per segnare la bevuta annuendo con gli AirPods.</string>
+    <!-- bere://bevi?ml=300, per Siri e Comandi rapidi. -->
+    <key>CFBundleURLTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleURLName</key>
+            <string>io.github.roberto2ciancio.bere</string>
+            <key>CFBundleURLSchemes</key>
+            <array>
+                <string>bere</string>
+            </array>
+        </dict>
+    </array>
     <key>NSCameraUsageDescription</key>
     <string>Serve per scattare la foto del profilo o dello sfondo.</string>
 </dict>
