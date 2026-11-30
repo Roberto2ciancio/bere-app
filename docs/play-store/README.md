@@ -52,7 +52,7 @@ Bere è un aiuto per ricordarti di bere, non un dispositivo medico: per esigenze
 |---|---|
 | `icona-512.png` | Icona dell'app (512×512, PNG 32 bit) |
 | `grafica-1024x500.png` | Grafica in primo piano |
-| `screenshot-1-oggi.png` … `screenshot-4-tema-scuro.png` | Screenshot del telefono (1081×1921, 9:16), dati finti |
+| `screenshot-1-oggi.png` … `screenshot-4-tema-scuro.png` | Screenshot del telefono (1082×1922, 9:16), dati finti |
 
 Gli screenshot si rifanno con `.superpowers/sdd/store/store.spec.ts` (Playwright sull'app di prova).
 

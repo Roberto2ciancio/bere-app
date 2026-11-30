@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDisplayName</key>
+    <string>Bere prova</string>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>it</string>
+    <!-- Pagina da aprire: per ora l'app di prova. -->
+    <key>BereURL</key>
+    <string>https://roberto2ciancio.github.io/bere-app/dev/</string>
+    <!-- Senza questi domini WKWebView non accende il service worker (uso senza rete). -->
+    <key>WKAppBoundDomains</key>
+    <array>
+        <string>roberto2ciancio.github.io</string>
+    </array>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>Serve per il meteo: nei giorni caldi Bere alza l'obiettivo.</string>
+    <key>NSCameraUsageDescription</key>
+    <string>Serve per scattare la foto del profilo o dello sfondo.</string>
+</dict>
+</plist>
