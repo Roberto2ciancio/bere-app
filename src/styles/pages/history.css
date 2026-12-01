@@ -42,9 +42,9 @@
 .history .stat-grid { gap: 8px; }
 .history .stat-grid > div { padding: 12px; border-radius: 12px; background: var(--bg); }
 .history .stat-grid dd { font-size: 1.25rem; }
-.challenge-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
-.challenge-list li { display: flex; flex-direction: column; gap: 6px; font-size: 0.95rem; }
-.challenge-list li.done .progress > span { background: var(--water-deep); }
+.weekly-challenges { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.weekly-challenges li { display: flex; flex-direction: column; gap: 6px; font-size: 0.95rem; }
+.weekly-challenges li.done .progress > span { background: var(--water-deep); }
 .badge-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .badge-list li { display: flex; align-items: center; gap: 12px; }
 .badge-icon { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--water); color: var(--on-brand); font-weight: 700; }

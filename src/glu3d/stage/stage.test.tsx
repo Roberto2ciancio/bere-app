@@ -152,9 +152,11 @@ describe('GluStage', () => {
     expect(screen.getByTestId('glu-3d')).toBeTruthy()
   })
 
-  it("nell'anello: sul rettangolo prenotato, scala 1", () => {
+  it("nell'anello: dentro il posto prenotato, senza coordinate da inseguire", () => {
     render(<App><RingPage spec={{ spot: 'ring', mood: 'idle', fill: 0.4 }} /></App>)
-    expect(box()).toEqual({ x: 100, y: 200, s: 1 })
+    const inRing = screen.getByTestId('glu-stage-box')
+    expect(screen.getByTestId('ring').contains(inRing)).toBe(true)
+    expect(inRing.style.transform).toBe('')
     expect(lastProps().size).toBe(186)
     expect(lastProps().fill).toBe(0.4)
     expect(screen.getByTestId('glu-stage-bubble').textContent).toBe('')

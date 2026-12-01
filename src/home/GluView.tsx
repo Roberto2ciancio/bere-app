@@ -66,7 +66,7 @@ export function GluView(props: Props) {
       <div className="ring-slot">
         <ProgressRing fill={fill} wide>
           {stage ? (
-            <div ref={ringSlot} className="glu-ring-slot" data-testid="glu-ring-slot" aria-hidden="true" />
+            <div ref={ringSlot} className="glu-ring-slot" data-testid="glu-ring-slot" />
           ) : (
             <Glu mood={mood} fill={fill} size={186} variant={gluVariant} extras={glu} />
           )}

@@ -42,7 +42,7 @@ async function expectNoHorizontalScroll(page: Page) {
 
 test('con la verifica 3D riuscita la Home mostra Glu 3D (nel palcoscenico), senza scorrimento laterale', async ({ page }) => {
   await openHome(page, 'ok')
-  await expect(page.getByTestId('glu-stage').getByTestId('glu-3d')).toBeVisible()
+  await expect(page.getByTestId('glu-ring-slot').getByTestId('glu-3d')).toBeVisible()
   await expect(page.getByTestId('glu')).toHaveCount(0)
   for (const width of [320, 390]) {
     await page.setViewportSize({ width, height: 700 })

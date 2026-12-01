@@ -83,6 +83,17 @@ describe('poseFor', () => {
     expect(d.armL).toBeLessThan(0.3)
   })
 
+  it('salto e corona restano dentro l’anello della Home (bordo interno a y 134)', () => {
+    const top = { 0: 107, 7: 119, 14: 123, 30: 129 } // ciuffo o punta della corona a riposo (scene.ts)
+    for (const crown of [0, 7, 14, 30] as const) {
+      for (const mood of ['drink', 'goal', 'levelup', 'workout'] as const) {
+        for (let moodT = 0; moodT < 1.5; moodT += 0.02) {
+          expect(top[crown] + p({ mood, moodT, extras: { crown } }).jumpY * 160).toBeLessThanOrEqual(134)
+        }
+      }
+    }
+  })
+
   it('walk: i piedi si alternano, il corpo ondeggia e guarda il verso', () => {
     const a = p({ walk: { phase: 0.1, dir: 1 } })
     const b = p({ walk: { phase: 0.35, dir: 1 } })

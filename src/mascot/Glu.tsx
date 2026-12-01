@@ -157,7 +157,7 @@ const POSE: Record<GluMood, { move: Move; transition: Transition }> = {
     transition: loop(1.1, { repeatDelay: 0.9 }),
   },
   drink: {
-    move: { ...STILL, y: [0, -18, 0, 0], scaleY: [0.9, 1.06, 0.92, 1], scaleX: [1.06, 0.96, 1.05, 1] },
+    move: { ...STILL, y: [0, -14, 0, 0], scaleY: [0.9, 1.06, 0.92, 1], scaleX: [1.06, 0.96, 1.05, 1] },
     transition: { duration: 0.6, times: [0, 0.4, 0.75, 1], ease: 'easeOut' },
   },
   goal: {
@@ -165,13 +165,13 @@ const POSE: Record<GluMood, { move: Move; transition: Transition }> = {
     transition: loop(0.8, { repeatDelay: 0.4 }),
   },
   levelup: {
-    move: { ...STILL, y: [0, -20, 0, -7, 0], rotate: [0, -6, 6, -2, 0], scaleY: [0.92, 1.06, 0.92, 1.02, 1], scaleX: [1.06, 0.96, 1.06, 0.99, 1] },
+    move: { ...STILL, y: [0, -14, 0, -6, 0], rotate: [0, -6, 6, -2, 0], scaleY: [0.92, 1.06, 0.92, 1.02, 1], scaleX: [1.06, 0.96, 1.06, 0.99, 1] },
     transition: loop(1.2, { repeatDelay: 0.4 }),
   },
 }
 
 const ARM_SPRING = { stiffness: 260, damping: 15 }
-const TAP_VARIANTS = { rest: { y: 0 }, hopA: { y: [0, -14, 0] }, hopB: { y: [0, -14, 0] } }
+const TAP_VARIANTS = { rest: { y: 0 }, hopA: { y: [0, -8, 0] }, hopB: { y: [0, -8, 0] } }
 const BUBBLES: [number, number, number][] = [
   [150, 30, 6],
   [166, 14, 4],

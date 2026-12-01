@@ -46,7 +46,9 @@ export const WALK_TURN = 0.6
 
 const BODY_CLASSIC = '#CFEBFB'
 const THIRSTY = [0x9d, 0xb4, 0xc4]
-const JUMP_H = 0.35
+// Salto e corona restano dentro l'anello della Home (bordo interno a y 134 in scene.ts).
+const JUMP_H = 0.16
+const CROWN_JUMP_H: Record<CrownTier, number> = { 0: JUMP_H, 7: 0.07, 14: 0.05, 30: 0.02 }
 // Le varianti non diventano grigie del tutto: con sete 1 conservano un po' della loro tinta.
 const VARIANT_THIRST = 0.8
 
@@ -161,7 +163,8 @@ export function poseFor(input: PoseInput): Pose {
   const turnY = walk ? walk.dir * WALK_TURN : 0
 
   const crown = extras.crown ?? 0
-  const crownDropY = extras.crownDrop && moodT < 1.5 ? 1.2 * (1 - moodT / 1.5) ** 2 : 0
+  jumpY = Math.min(jumpY, CROWN_JUMP_H[crown])
+  const crownDropY = extras.crownDrop && moodT < 1.5 ? 0.1 * (1 - moodT / 1.5) ** 2 : 0
 
   return {
     scaleY,

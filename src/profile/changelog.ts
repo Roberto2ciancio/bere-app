@@ -20,6 +20,7 @@ export const CHANGELOG: Release[] = [
       'Le persone bloccate sono in Profilo › Account e privacy › Privacy, da dove puoi sbloccarle.',
       'Da ⋯ puoi anche segnalare una persona, con il suo nome già scritto.',
       'Privacy, condizioni d’uso e istruzioni per cancellare il profilo sono ora anche pagine pubbliche, raggiungibili dall’accesso e dalla Privacy.',
+      'Glu resta sempre nel suo cerchio, anche mentre scorri, quando salta e con il tema scuro. Tenendo premuto non spunta più «Copia» e le barre delle sfide si vedono di nuovo.',
     ],
   },
   {

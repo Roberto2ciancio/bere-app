@@ -28,7 +28,8 @@
 /* Il disegno sta dentro il cerchio: Glu (tondo) ne occupa di più, gli altri stili il quadrato inscritto. */
 .progress-ring-art { grid-area: 1 / 1; width: 64%; height: 64%; container-type: size; display: grid; place-items: center; }
 .progress-ring-art.wide { width: 74%; height: 74%; }
-.progress-ring-art .glu { width: 100%; height: 100%; }
+/* Un po' più piccolo del riquadro: salti, corona e ventaglio restano dentro il cerchio. */
+.progress-ring-art .glu { width: 92%; height: 92%; }
 /* Posto di Glu 3D nell'anello (palcoscenico dell'app di prova): un riquadro vuoto che il palcoscenico misura.
    Più grande del riquadro del 2D (136%, centrato in orizzontale, margine in alto) per salto, corona e ventaglio
    senza tagli. Le misure vanno d'accordo con l'inquadratura in glu3d/scene.ts. */
@@ -127,6 +128,7 @@
 .home-undos { display: flex; flex-wrap: wrap; justify-content: center; }
 .drink-row { --press: 5px; width: 100%; display: flex; gap: 10px; }
 .drink-row .drink { flex: 1; width: auto; min-height: 64px; padding: 6px 12px; border-radius: 22px; font-size: 1.25rem; font-weight: 800; line-height: 1.2; }
+.drink-row .drink span { white-space: nowrap; }
 .drink-more { flex: none; width: 64px; min-height: 64px; padding: 0; display: grid; place-items: center; border-width: 1.5px; border-radius: 22px; }
 
 /* Schermi bassi (320×640, iPhone SE): come la tavola a 320 px della proposta. */
@@ -185,7 +187,7 @@
 .celebration h2 { margin: 0; font-size: 2rem; font-weight: 800; }
 .celebration p { margin: 0; color: var(--ink-soft); font-size: 1.125rem; font-weight: 700; }
 .celebration .primary { --press: 5px; width: 100%; min-height: 64px; margin-top: 8px; border-radius: 22px; font-size: 1.25rem; font-weight: 800; }
-.celebration-glu { flex: none; }
+.celebration-glu { flex: none; padding-top: 12px; }
 .celebration-glu .glu { width: min(180px, 26vh); height: auto; }
 @media (max-height: 700px) {
   .celebration { gap: 8px; padding: 20px 20px calc(env(safe-area-inset-bottom) + 20px); }

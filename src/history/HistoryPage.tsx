@@ -319,7 +319,7 @@ export function HistoryPage() {
 
       <section className="card">
         <h2>Sfide della settimana</h2>
-        <ul className="challenge-list">
+        <ul className="weekly-challenges">
           {challenges(totals, goals, thisWeek, today, caffeine, boosts).map((c) => (
             <li key={c.id} className={c.done ? 'done' : undefined}>
               <div className="board-line">

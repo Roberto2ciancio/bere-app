@@ -1,5 +1,6 @@
 import { m } from 'motion/react'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { useOptionalAuth } from '../../auth/AuthProvider'
 import { reportError } from '../../lib/errorReporting'
 import { isGluCalm } from '../../mascot/calm'
@@ -65,6 +66,16 @@ function Stage() {
   const [traveling, setTraveling] = useState(false)
   // Chat «Chiedi a Glu» aperta: la pagina per cui è stata aperta.
   const [chat, setChat] = useState<HelpPage | null>(null)
+  // Fermo nell'anello, Glu sta proprio dentro il posto prenotato (non sopra): si muove e scorre con la pagina
+  // senza inseguirla. `host` è il nodo che passa dal livello fisso all'anello portandosi dietro la tela WebGL.
+  const [landed, setLanded] = useState(false)
+  const docked = landed && spot === 'ring' && ringEl !== null
+  const [host] = useState(() => {
+    const el = document.createElement('div')
+    el.className = 'glu-stage-host'
+    return el
+  })
+  const layerRef = useRef<HTMLDivElement>(null)
   const tapRef = useRef<HTMLButtonElement>(null)
   const refocus = useRef(false)
   // Chat aperta da un pulsante della pagina («Chiedi a Glu»): chiusa, il focus torna lì.
@@ -87,6 +98,12 @@ function Stage() {
     posRef.current = p
     setPosState(p)
   }, [])
+
+  useLayoutEffect(() => {
+    const parent = docked ? ringEl : layerRef.current
+    if (parent && host.parentNode !== parent) parent.appendChild(host)
+  }, [docked, ringEl, host])
+  useLayoutEffect(() => () => host.remove(), [host])
 
   const measure = useCallback((target: GluSpot): Pos => {
     const w = window.innerWidth
@@ -208,6 +225,8 @@ function Stage() {
     const wasWalking = anim.current.mode === 'walk'
     const wasTravel = anim.current.mode === 'travel'
     stopAnim()
+    setLanded(false)
+    setPos(posRef.current)
     clearTimer('walk')
     setWalkDir(null)
     setChat(null) // pagina nuova: la chat si chiude
@@ -216,6 +235,7 @@ function Stage() {
     const arrive = () => {
       setWalkDir(null)
       setPos(measure(spot))
+      setLanded(spot === 'ring')
       if (tr.hop) hop()
       if (spot === 'corner') {
         prevText.current = live.current.text
@@ -313,26 +333,29 @@ function Stage() {
     showBubble(text)
   }, [spot, text, showBubble])
 
-  // Rettangoli ricalcolati su resize, orientamento e scorrimento (l'anello scorre con la pagina).
+  // Rettangoli ricalcolati quando cambiano finestra, barra o anello.
   useEffect(() => {
     const remeasure = () => {
       if (anim.current.mode !== 'idle') return // i cicli misurano a ogni fotogramma
       setPos(measure(live.current.spot))
     }
-    // Allo scorrimento si muove solo l'anello: angolo e fuori scena dipendono dalla finestra.
-    const onScroll = (event: Event) => {
-      // La conversazione della chat che scorre non sposta Glu.
-      if (event.target instanceof Element && event.target.closest('.help-overlay')) return
-      if (live.current.spot === 'ring') remeasure()
+    // Dentro l'anello la posizione serve solo per partire: si legge al tocco che può cambiare pagina.
+    const onClick = () => {
+      if (live.current.spot === 'ring' && anim.current.mode === 'idle') posRef.current = measure('ring')
     }
+    const tabs = document.querySelector('.tabs')
+    const sizes = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(remeasure)
+    if (tabs) sizes?.observe(tabs)
+    if (ringEl) sizes?.observe(ringEl)
     remeasure()
     window.addEventListener('resize', remeasure)
     window.addEventListener('orientationchange', remeasure)
-    window.addEventListener('scroll', onScroll, true)
+    document.addEventListener('click', onClick, true)
     return () => {
       window.removeEventListener('resize', remeasure)
       window.removeEventListener('orientationchange', remeasure)
-      window.removeEventListener('scroll', onScroll, true)
+      document.removeEventListener('click', onClick, true)
+      sizes?.disconnect()
     }
   }, [ringEl, measure, setPos])
 
@@ -425,15 +448,15 @@ function Stage() {
   return (
     <>
       <div className="glu-stage" data-testid="glu-stage" data-spot={spot}>
-        <div
+        <div ref={layerRef} />
+        {createPortal(<div
           data-testid="glu-stage-box"
-          className="glu-stage-box"
-          style={{
-            width: base,
-            height: base,
-            transform: `translate(${pos.x}px, ${pos.y}px) scale(${pos.s})`,
-            opacity: pos.o,
-          }}
+          className={docked ? 'glu-stage-box is-docked' : 'glu-stage-box'}
+          style={
+            docked
+              ? undefined
+              : { width: base, height: base, transform: `translate(${pos.x}px, ${pos.y}px) scale(${pos.s})`, opacity: pos.o }
+          }
         >
           <div className={hopping ? 'glu-stage-hop is-hopping' : 'glu-stage-hop'}>
             <Glu3D
@@ -444,6 +467,7 @@ function Stage() {
               calm={calm}
               walk={walk}
               variant={variant}
+              place={docked ? 'ring' : 'stage'}
               onFail={onFail}
             />
           </div>
@@ -451,7 +475,7 @@ function Stage() {
           {tappable && (
             <button ref={tapRef} type="button" className="glu-stage-tap" aria-label="Glu, chiedi aiuto" onClick={openChat} />
           )}
-        </div>
+        </div>, host)}
         <div
           data-testid="glu-stage-bubble"
           className="glu-stage-bubble"

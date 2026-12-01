@@ -94,7 +94,7 @@ describe('calendario: pagina', () => {
     await userEvent.click(await screen.findByRole('link', { name: 'Calendario e statistiche del mese' }))
     expect(await screen.findByRole('heading', { name: 'Calendario' })).toBeInTheDocument()
     const grid = screen.getByRole('group', { name: /Giorni di/ })
-    expect(within(grid).getAllByRole('img', { name: /obiettivo raggiunto$/ }).length).toBeGreaterThanOrEqual(today.slice(8) >= '03' ? 1 : 0)
+    expect(within(grid).queryAllByRole('img', { name: /obiettivo raggiunto$/ }).length).toBeGreaterThanOrEqual(today.slice(8) >= '03' ? 1 : 0)
     expect(screen.getByRole('heading', { name: 'Il mese in numeri' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Mese successivo' })).toBeDisabled()
 

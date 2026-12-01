@@ -23,10 +23,12 @@ interface Props {
   walk?: { dir: -1 | 0 | 1 } | null
   /** Variante di Glu (tinte e dettaglio); assente: classico. */
   variant?: GluVariant
+  /** Dove sta nella pagina: spostata la tela, da fermo va ridisegnata. */
+  place?: string
   onFail: (error: unknown) => void
 }
 
-export function Glu3D({ mood, fill, size = 220, extras = NO_EXTRAS, calm = false, walk = null, variant = CLASSIC_VARIANT, onFail }: Props) {
+export function Glu3D({ mood, fill, size = 220, extras = NO_EXTRAS, calm = false, walk = null, variant = CLASSIC_VARIANT, place, onFail }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const props = useRef({ mood, fill, extras, calm, walk, variant })
   const onFailRef = useRef(onFail)
@@ -69,7 +71,7 @@ export function Glu3D({ mood, fill, size = 220, extras = NO_EXTRAS, calm = false
   // Con movimento ridotto si ridisegna solo quando cambia qualcosa.
   useEffect(() => {
     if (prefersReducedMotion()) st.current.draw?.()
-  }, [mood, fill, extras, calm, walk])
+  }, [mood, fill, extras, calm, walk, place])
 
   // Cambio di variante: tinte e dettaglio sulla scena, poi un ridisegno se da fermo.
   useEffect(() => {

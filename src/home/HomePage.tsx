@@ -380,7 +380,7 @@ export function HomePage() {
           </div>
         )}
         <div className="drink-row">
-          <button className="primary drink" onClick={() => onDrink()}>Ho bevuto · {formatAmount(drinkMl, units)}</button>
+          <button className="primary drink" onClick={() => onDrink()}><span>Ho bevuto ·</span> <span>{formatAmount(drinkMl, units)}</span></button>
           <button className="secondary drink-more" aria-label="Altra bevanda" onClick={() => setSheetOpen(true)}><PlusIcon /></button>
         </div>
       </footer>

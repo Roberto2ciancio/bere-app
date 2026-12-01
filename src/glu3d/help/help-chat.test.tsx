@@ -383,26 +383,20 @@ describe('GluStage: tocco su Glu', () => {
     }
   })
 
-  it('lo scorrimento dentro la chat non rimisura Glu', () => {
-    let top = 200
+  it('con la chat aperta Glu resta dentro il suo posto nell’anello', () => {
     function Ring() {
       useGluSpot({ spot: 'ring', mood: 'idle', help: 'home' })
       const ref = useRingSlot()
-      return <div ref={(el) => { if (el) el.getBoundingClientRect = () => rect(100, top, 186, 186); ref(el) }} />
+      return <div data-testid="ring" ref={(el) => { if (el) el.getBoundingClientRect = () => rect(100, 200, 186, 186); ref(el) }} />
     }
     render(<App><Ring /></App>)
+    const inRing = () => screen.getByTestId('ring').contains(screen.getByTestId('glu-stage-box'))
+    expect(inRing()).toBe(true)
     fireEvent.click(gluButton()!)
-    const y = () => Number(/translate\([-\d.]+px, ([-\d.]+)px\)/.exec(screen.getByTestId('glu-stage-box').style.transform)![1])
-    expect(y()).toBe(200)
-    top = 150
     act(() => {
       screen.getByRole('log').dispatchEvent(new Event('scroll'))
     })
-    expect(y()).toBe(200)
-    act(() => {
-      document.dispatchEvent(new Event('scroll'))
-    })
-    expect(y()).toBe(150)
+    expect(inRing()).toBe(true)
   })
 })
 

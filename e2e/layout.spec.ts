@@ -538,3 +538,31 @@ test('con «riduci movimento» nessuna animazione gira', async ({ page }, testIn
   const running = await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length)
   expect(running).toBe(0)
 })
+
+test('tenendo premuto su testi, pulsanti e link non spunta «Copia»; nei campi sì', async ({ page }, testInfo) => {
+  await openApp(page, '/profilo/aspetto')
+  const select = (selector: string) =>
+    page.locator(selector).first().evaluate((el) => {
+      const s = getComputedStyle(el)
+      return s.webkitUserSelect || s.userSelect
+    })
+  for (const s of ['main h1', 'main p', 'main button', 'main a', '.tabs a']) expect(await select(s), s).toBe('none')
+  // Una selezione vera, non solo il valore CSS.
+  await page.locator('main h1').dblclick()
+  expect(await page.evaluate(() => String(getSelection())), 'testo selezionato').toBe('')
+  expect(await select('main input[type="text"], main input:not([type])')).toBe('text')
+  if (!testInfo.project.use.hasTouch) return
+  const menu = (selector: string) =>
+    page.locator(selector).first().evaluate((el) => !el.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true })))
+  for (const s of ['main a', 'main button', '.tabs a']) expect(await menu(s), `menu bloccato su ${s}`).toBe(true)
+  expect(await menu('main input:not([type="checkbox"])'), 'menu nei campi').toBe(false)
+})
+
+test('Storico: le barre delle sfide sono larghe quanto la scheda', async ({ page }) => {
+  await openApp(page, '/storico')
+  const widths = await page.locator('.weekly-challenges li').evaluateAll((items) =>
+    items.map((li) => li.querySelector('.progress')!.getBoundingClientRect().width / li.getBoundingClientRect().width),
+  )
+  expect(widths.length).toBeGreaterThan(0)
+  for (const w of widths) expect(w).toBeGreaterThan(0.95)
+})

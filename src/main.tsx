@@ -27,6 +27,14 @@ if ('serviceWorker' in navigator) {
 
 if (import.meta.env.MODE === 'devapp') void import('./dev/mountDevBar')
 
+// Pressione lunga col dito su link e immagini: niente menu del browser (Android lo apre anche senza selezione).
+// Col mouse e nei campi da compilare il menu resta.
+if (matchMedia('(pointer: coarse)').matches) {
+  document.addEventListener('contextmenu', (e) => {
+    if (!(e.target instanceof Element && e.target.closest('input, textarea, [contenteditable]'))) e.preventDefault()
+  })
+}
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ErrorBoundary>

@@ -1,5 +1,6 @@
 import {
   AmbientLight,
+  BackSide,
   BufferGeometry,
   CapsuleGeometry,
   Camera,
@@ -153,6 +154,9 @@ export function createGluScene(
     'body',
   )
   body.renderOrder = 1
+  // Su sfondo scuro il corpo trasparente diventerebbe grigio: una parete chiara dietro l'acqua.
+  const back = named(new Mesh(bodyGeo, new MeshBasicMaterial({ color: 0xe6f3fb, side: BackSide })), 'back')
+  g.add(back)
   g.add(body)
 
   const ink = new MeshStandardMaterial({ color: INK_LIGHT, roughness: 0.25, transparent: true })
@@ -268,12 +272,12 @@ export function createGluScene(
   // Ventaglio a spicchio nella mano destra (come quello 2D): segue la rotazione del braccio.
   const fan = named(
     new Mesh(
-      new CircleGeometry(26, 24, -0.8 * Math.PI, 0.6 * Math.PI),
+      new CircleGeometry(21, 24, -0.8 * Math.PI, 0.6 * Math.PI),
       new MeshStandardMaterial({ color: 0xffe1a8, roughness: 0.6, transparent: true, opacity: 0.9, side: DoubleSide }),
     ),
     'fan',
   )
-  fan.position.set(0, -26, 6)
+  fan.position.set(0, -20, 6)
   arms[0].add(fan)
 
   const zzz = named(
@@ -373,7 +377,7 @@ export function createGluScene(
     // feet[0] è il piede destro di Glu (s -1, 'footR'), feet[1] il sinistro.
     feet[0].position.y = FOOT_Y + p.stepR * STEP_LIFT
     feet[1].position.y = FOOT_Y + p.stepL * STEP_LIFT
-    body.scale.y = p.scaleY
+    body.scale.y = back.scale.y = p.scaleY
     water.scale.set(0.94, 0.94 * p.scaleY, 0.94)
     shadow.scale.x = 1 - Math.min(0.4, p.jumpY * 1.2)
     // Braccio destro (schermo sinistro) ruota in z negativo: su verso il cielo.
@@ -416,6 +420,7 @@ export function createGluScene(
 
   function setTheme(dark: boolean) {
     ink.color.setHex(dark ? INK_DARK : INK_LIGHT)
+    back.visible = dark
     rim.intensity = dark ? 2.0 : 1.0
   }
 

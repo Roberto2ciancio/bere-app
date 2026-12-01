@@ -111,6 +111,10 @@
 /* Palcoscenico di Glu (solo app di prova): un livello fisso sopra le pagine, sotto i dialoghi, che non intercetta tocchi. */
 .glu-stage { position: fixed; inset: 0; z-index: 20; overflow: hidden; pointer-events: none; }
 .glu-stage-box { position: absolute; top: 0; left: 0; transform-origin: 0 0; will-change: transform; }
+.glu-stage-host { display: contents; }
+/* Fermo nell'anello: grande sempre quanto il posto prenotato, qualunque cosa faccia la pagina. */
+.glu-stage-box.is-docked, .is-docked .glu-stage-hop { width: 100%; height: 100%; }
+.is-docked .glu-3d { width: 100% !important; height: 100% !important; }
 .glu-stage-hop.is-hopping { animation: glu-stage-hop 0.45s var(--ease-out, ease-out); }
 @keyframes glu-stage-hop {
   0%, 100% { transform: translateY(0); }
