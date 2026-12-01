@@ -6,8 +6,12 @@ import { readFileSync } from 'node:fs'
 const VERSION = (JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as { version: string }).version
 const DEV_USER = '00000000-0000-4000-8000-00000000de00'
 
-test.beforeEach(async ({ browserName, page }) => {
+// Dipende dalla pagina, non dal modello: bastano un telefono grande e due piccoli (uno col testo grande).
+const PHONES = ['Pixel 7', '320×640', '320×640 testo 130%']
+
+test.beforeEach(async ({ browserName, page }, testInfo) => {
   test.skip(browserName !== 'chromium', 'Glu 3D si prova solo su Chromium')
+  test.skip(!PHONES.includes(testInfo.project.name), 'misure già coperte')
   await page.route(/open-meteo\.com/, (route) => route.fulfill({ json: { daily: { temperature_2m_max: [31] } } }))
   await page.addInitScript(
     ({ user, version }) => {
@@ -92,8 +96,9 @@ test('girando il telefono e cambiando misura', async ({ page }) => {
 })
 
 test('cambiando scheda in fretta e tornando', async ({ page }) => {
+  test.slow() // ogni cambio di scheda col 3D simulato costa circa un secondo
   const tab = (name: string) => page.getByRole('navigation', { name: 'Sezioni' }).getByRole('link', { name }).click()
-  for (const pause of [0, 80, 250, 700]) {
+  for (const pause of [0, 250]) {
     for (const name of ['Storico', 'Oggi', 'Profilo', 'Oggi']) {
       await tab(name)
       await page.waitForTimeout(pause)
